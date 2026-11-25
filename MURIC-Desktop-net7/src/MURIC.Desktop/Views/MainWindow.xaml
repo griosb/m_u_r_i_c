@@ -1,0 +1,229 @@
+<Window x:Class="MURIC.Desktop.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MURIC Desktop"
+        Height="740" Width="1120"
+        MinHeight="620" MinWidth="980"
+        WindowStartupLocation="CenterScreen"
+        Background="#F3F6FA">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="#173B63">
+            <StackPanel Margin="22">
+                <TextBlock Text="MURIC" Foreground="White" FontSize="27" FontWeight="Bold"/>
+                <TextBlock Text="Panel principal" Foreground="White" FontSize="15" Margin="0,0,0,16"/>
+                <TextBlock Text="Conexión SQL Server" Foreground="#D5E4F2" Margin="0,0,0,14"/>
+                <TextBlock Text="Configuración de entidad" Foreground="#D5E4F2" Margin="0,0,0,14"/>
+                <TextBlock Text="Generacion arhivo AVRO" Foreground="#D5E4F2" Margin="0,0,0,14"/>
+                <TextBlock x:Name="HistoryMenuItem" Text="Historial" Foreground="#D5E4F2" Visibility="Collapsed"/>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="34">
+                <TextBlock Text="Centro de generación MURIC" FontSize="28" FontWeight="SemiBold" Foreground="#1B2B3C"/>
+                
+                <!-- Conexión activa a Base de Datos -->
+                <Border Background="White" CornerRadius="10" Padding="20" Margin="0,0,0,18">
+                    <DockPanel LastChildFill="True">
+                        <Button x:Name="ChangeDbButton" Content="Cambiar conexión" Style="{StaticResource SecondaryButtonStyle}" Height="34" DockPanel.Dock="Right" VerticalAlignment="Center" Click="ChangeDbButton_Click"/>
+                        <StackPanel>
+                            <TextBlock Text="Conexión activa a Base de Datos" FontSize="16" FontWeight="SemiBold" Foreground="#1B2B3C"/>
+                            <TextBlock x:Name="DbConnectionSummary" Text="Sin conexión" Foreground="#137333" Margin="0,4,0,0" FontSize="13"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <!-- Configuración del reporte -->
+                <Border Background="White" CornerRadius="10" Padding="22" Margin="0,0,0,18">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,14" LastChildFill="False">
+                            <TextBlock Text="Configuración del reporte" FontSize="18" FontWeight="SemiBold" Foreground="#1B2B3C" VerticalAlignment="Center" DockPanel.Dock="Left"/>
+                            <ToggleButton x:Name="ToggleEntityHelpButton"
+                                          Content="ℹ  ¿Qué son estos códigos?"
+                                          Style="{StaticResource IconToggleButtonStyle}"
+                                          Padding="12,5"
+                                          FontSize="12"
+                                          FontWeight="SemiBold"
+                                          Foreground="#173B63"
+                                          DockPanel.Dock="Right"
+                                          Checked="ToggleEntityHelpButton_Changed"
+                                          Unchecked="ToggleEntityHelpButton_Changed"/>
+                        </DockPanel>
+
+                        <!-- Tarjeta de ayuda desplegable con diseño enriquecido -->
+                        <Border x:Name="EntityHelpPanel"
+                                Visibility="Collapsed"
+                                Background="#F4F8FC"
+                                BorderBrush="#C8DCF0"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Margin="0,0,0,16">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="5"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Background="#173B63" CornerRadius="8,0,0,8"/>
+                                <StackPanel Grid.Column="1" Margin="14,12">
+                                    <TextBlock Text="Identificadores oficiales de la Superintendencia Financiera (SFC)" FontWeight="SemiBold" Foreground="#173B63" FontSize="13"/>
+                                    <TextBlock TextWrapping="Wrap" Foreground="#3E5266" FontSize="12" Margin="0,5,0,8">
+                                        Estos dos códigos se escriben en el encabezado del archivo AVRO y definen el nombre oficial del paquete:
+                                        <Run FontWeight="SemiBold" Foreground="#173B63">T{tipo}_C{codigo}_muric_{DDMMAAAA}.avro</Run>
+                                    </TextBlock>
+                                    <UniformGrid Columns="2">
+                                        <Border Background="White" BorderBrush="#DCE7F2" BorderThickness="1" CornerRadius="6" Padding="10,8" Margin="0,0,8,0">
+                                            <StackPanel>
+                                                <TextBlock Text="Tipo de entidad (tipo_entidad)" FontWeight="SemiBold" Foreground="#173B63" FontSize="12"/>
+                                                <TextBlock Text="• 1 = Establecimientos Bancarios" Foreground="#4A5D70" FontSize="11.5" Margin="0,4,0,0"/>
+                                                <TextBlock Text="• 2 = Corporaciones Financieras" Foreground="#4A5D70" FontSize="11.5"/>
+                                                <TextBlock Text="• 4 = Compañías de Financiamiento" Foreground="#4A5D70" FontSize="11.5"/>
+                                                <TextBlock Text="• 32 = Cooperativas Financieras" Foreground="#4A5D70" FontSize="11.5"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Background="White" BorderBrush="#DCE7F2" BorderThickness="1" CornerRadius="6" Padding="10,8">
+                                            <StackPanel>
+                                                <TextBlock Text="Código de entidad (codigo_entidad)" FontWeight="SemiBold" Foreground="#173B63" FontSize="12"/>
+                                                <TextBlock TextWrapping="Wrap" Foreground="#4A5D70" FontSize="11.5" Margin="0,4,0,0"
+                                                           Text="Número único asignado por la SFC a tu institución vigilada dentro de su tipo. Para pruebas locales puedes usar 1 y 1."/>
+                                            </StackPanel>
+                                        </Border>
+                                    </UniformGrid>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <UniformGrid Columns="2">
+                            <StackPanel Margin="0,0,14,12">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="Tipo de entidad" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#32465A"/>
+                                    <Border Style="{StaticResource HelpBadgeStyle}" Margin="6,0,0,0">
+                                        <Border.ToolTip>
+                                            <ToolTip>
+                                                <StackPanel>
+                                                    <TextBlock Text="Tipo de entidad (SFC)" FontWeight="Bold" FontSize="12.5" Foreground="White"/>
+                                                    <TextBlock Text="Categoría oficial asignada por la SFC (ej.: 1 = Bancos, 2 = Corp. Financieras, 4 = Comp. Financiamiento, 32 = Cooperativas)."
+                                                               TextWrapping="Wrap" FontSize="11.5" Foreground="#DCE8F4" Margin="0,4,0,0"/>
+                                                </StackPanel>
+                                            </ToolTip>
+                                        </Border.ToolTip>
+                                        <TextBlock Text="?" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11" FontWeight="Bold" Foreground="#173B63">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Border}}" Value="True">
+                                                            <Setter Property="Foreground" Value="White"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Border>
+                                </StackPanel>
+                                <TextBox x:Name="EntityTypeBox" Height="34" Text="1" Padding="8,6" Margin="0,4,0,0"/>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,12">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="Código de entidad" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#32465A"/>
+                                    <Border Style="{StaticResource HelpBadgeStyle}" Margin="6,0,0,0">
+                                        <Border.ToolTip>
+                                            <ToolTip>
+                                                <StackPanel>
+                                                    <TextBlock Text="Código de entidad (SFC)" FontWeight="Bold" FontSize="12.5" Foreground="White"/>
+                                                    <TextBlock Text="Identificador numérico único asignado por la SFC a tu institución. Se incluye en el encabezado del AVRO y en el nombre del archivo."
+                                                               TextWrapping="Wrap" FontSize="11.5" Foreground="#DCE8F4" Margin="0,4,0,0"/>
+                                                </StackPanel>
+                                            </ToolTip>
+                                        </Border.ToolTip>
+                                        <TextBlock Text="?" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11" FontWeight="Bold" Foreground="#173B63">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Border}}" Value="True">
+                                                            <Setter Property="Foreground" Value="White"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Border>
+                                </StackPanel>
+                                <TextBox x:Name="EntityCodeBox" Height="34" Text="1" Padding="8,6" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </UniformGrid>
+
+                        <UniformGrid Columns="2" Margin="0,0,0,12">
+                            <StackPanel Margin="0,0,14,0">
+                                <TextBlock Text="Fecha del período a transmitir (DD/MM/AAAA)"/>
+                                <DatePicker x:Name="PeriodPicker" Height="34" Margin="0,4,0,0"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="Número de radicado (opcional — @I_NUM_RADIC)"/>
+                                <TextBox x:Name="NumRadicBox" Height="34" Padding="8,6" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </UniformGrid>
+
+                        <TextBlock Text="Carpeta de salida para el archivo .avro"/>
+                        <DockPanel Margin="0,4,0,0">
+                            <Button Content="Examinar" Style="{StaticResource SecondaryButtonStyle}" Width="110" Height="34" Margin="8,0,0,0" DockPanel.Dock="Right" Click="BrowseOutput_Click"/>
+                            <TextBox x:Name="OutputDirectoryBox" Height="34" Padding="8,6"/>
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Fuentes de información por archivos: deshabilitada y oculta (se usa BD) -->
+                <Border x:Name="FileSourcesSection" Background="White" CornerRadius="10" Padding="22" Margin="0,0,0,18" Visibility="Collapsed" IsEnabled="False">
+                    <StackPanel>
+                        <TextBlock Text="Fuentes de información" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,14"/>
+                        <TextBlock Text="Créditos"/>
+                        <DockPanel Margin="0,4,0,12">
+                            <TextBox x:Name="CreditsPath" Height="34" IsReadOnly="True" Padding="8"/>
+                            <Button Content="Examinar" Width="100" Margin="8,0,0,0" Click="BrowseCredits_Click"/>
+                        </DockPanel>
+                        <TextBlock Text="Atributos"/>
+                        <DockPanel Margin="0,4,0,12">
+                            <TextBox x:Name="AttributesPath" Height="34" IsReadOnly="True" Padding="8"/>
+                            <Button Content="Examinar" Width="100" Margin="8,0,0,0" Click="BrowseAttributes_Click"/>
+                        </DockPanel>
+                        <TextBlock Text="Movimientos"/>
+                        <DockPanel Margin="0,4,0,0">
+                            <TextBox x:Name="MovementsPath" Height="34" IsReadOnly="True" Padding="8"/>
+                            <Button Content="Examinar" Width="100" Margin="8,0,0,0" Click="BrowseMovements_Click"/>
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Acción principal -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,18">
+                    <Button x:Name="GenerateAvroButton"
+                            Content="Generar archivo AVRO"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Height="42"
+                            Padding="22,0"
+                            FontSize="14"
+                            Click="GenerateAvroButton_Click"/>
+                    <Button x:Name="InspectAvroButton"
+                            Content="Inspeccionar archivo AVRO"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Height="42"
+                            Margin="12,0,0,0"
+                            Padding="18,0"
+                            FontSize="14"
+                            Click="InspectAvroButton_Click"/>
+                </StackPanel>
+
+                <Border Background="#EEF5FC" BorderBrush="#B9D2EA" BorderThickness="1" CornerRadius="8" Padding="16">
+                    <TextBlock Text="Modo generación AVRO directa desde base de datos: ejecuta con el mes/año seleccionados y genera el archivo .avro con el esquema oficial MURIC_V_2.0.12 (compresión Snappy, sin cifrado/firma PKCS#7 por el momento)."
+                               TextWrapping="Wrap"
+                               Foreground="#173B63"/>
+                </Border>
+
+                <TextBlock x:Name="StatusText" Text="Listo para ejecutar y generar el archivo AVRO." Margin="0,16,0,0" TextWrapping="Wrap" Foreground="#526579" FontSize="13"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
